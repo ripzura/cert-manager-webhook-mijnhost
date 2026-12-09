@@ -14,6 +14,17 @@ entries:
     version: 1.0.1
   - apiVersion: v1
     appVersion: "1.0"
+    created: "2026-12-09T19:46:53.044074576Z"
+    description: A Helm chart for a cert-manager webhook for Mijn.host DNS
+    digest: 78b8c7c87b508e57bebdc5283500b190b837bce38fceb990e95ab8518e56c4cc
+    name: cert-manager-webhook-mijnhost
+    sources:
+    - https://github.com/ripzura/cert-manager-webhook-mijnhost/charts
+    urls:
+    - https://github.com/ripzura/cert-manager-webhook-mijnhost/releases/download/cert-manager-webhook-mijnhost-0.2.0/cert-manager-webhook-mijnhost-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v1
+    appVersion: "1.0"
     created: "2025-12-21T19:55:16.142870068Z"
     description: A Helm chart for a cert-manager webhook for Mijn.host DNS
     digest: 6c26371b6223bd72875b63a41033ada91c427bee81b46e5114b6d4468e2a84a9
@@ -23,4 +34,4 @@ entries:
     urls:
     - https://github.com/ripzura/cert-manager-webhook-mijnhost/releases/download/cert-manager-webhook-mijnhost-0.1.0/cert-manager-webhook-mijnhost-0.1.0.tgz
     version: 0.1.0
-generated: "2025-12-21T19:55:16.142876901Z"
+generated: "2026-12-09T19:46:53.044087806Z"
