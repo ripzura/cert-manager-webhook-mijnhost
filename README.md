@@ -1,9 +1,12 @@
 # ACME webhook mijn.host
 This is a Cert Manager webhook for [mijn.host](https://mijn.host) DNS.
-This webhook is tested with cert-manager: v1.17.2
+This webhook is tested with cert-manager: v1.21.3
 
-Please note that i'm not an expert in Go so don't expect perfect and clean code.
-I made this because nothing existed yet for mijn.host DNS.
+This is an updated version of [https://github.com/kalverboer/cert-manager-webhook-mijnhost](https://github.com/kalverboer/cert-manager-webhook-mijnhost)
+I updated the golang dependencies and added a fix so that the txt records are actually cleaned up by the webhook once the certificate is created.
+
+I made this for my own use and therefor everything in this repository comes with no guarantees or warranty whatsoever.
+Feel free to open an issue if you have a question or open a pull request if you want to update something.
 
 ## Requirements
 * Cert-manager
@@ -13,11 +16,19 @@ I made this because nothing existed yet for mijn.host DNS.
 This webhook can be installed with Helm.
 
 ```bash
-helm -n cert-manager install cert-manager-webhook-mijnhost ./deploy/cert-manager-webhook-mijnhost
+helm repo add cert-manager-webhook-mijnhost https://ripzura.github.io/cert-manager-webhook-mijnhost/
+helm install -n cert-manager cert-manager-webhook-mijnhost/cert-manager-webhook-mijnhost -f values.yaml 
 ```
-Please change the namespace and serviceAccountNames in values.yml when using a different deployment name or namespace.
+A minimal values.yaml looks like this:
+```
+image:
+  repository: ghcr.io/ripzura/cert-manager-webhook-mijnhost
+  tag: 0.2.1
+  pullPolicy: IfNotPresent
+```
 
 ## Issuer
+
 1. Encode the mijn.host API key in Base64 and create a secret.
 
 ```yaml
