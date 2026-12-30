@@ -14,8 +14,8 @@ certManager:
   serviceAccountNameSecret: cert-manager-webhook-mijnhost
 
 image:
-  repository: ghcr.io/kalverboer/cert-manager-webhook-mijnhost
-  tag: latest
+  repository: ghcr.io/ripzura/cert-manager-webhook-mijnhost
+  tag: 0.2.2
   pullPolicy: Always
 
 nameOverride: ""
