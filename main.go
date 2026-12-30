@@ -40,12 +40,12 @@ type Config struct {
 }
 
 type DNSPayload struct {
-        Record struct {
-                Type  string `json:"type"`
-                Name  string `json:"name"`
-                Value *string `json:"value"`
-                TTL   int    `json:"ttl"`
-        } `json:"record"`
+	Record struct {
+		Type  string `json:"type"`
+		Name  string `json:"name"`
+		Value *string `json:"value"`
+		TTL   int    `json:"ttl"`
+	} `json:"record"`
 }
 
 func (c *mijnhostDNSProviderSolver) Name() string {
@@ -63,53 +63,52 @@ func (c *mijnhostDNSProviderSolver) Present(ch *v1alpha1.ChallengeRequest) error
 		return err
 	}
 
-	domainName := ch.ResolvedZone[:len(ch.ResolvedZone)-1] 
+	domainName := ch.ResolvedZone[:len(ch.ResolvedZone)-1]
  
-        url := "https://mijn.host/api/v2/domains/"+domainName+"/dns"
-        method := "PATCH"
-	
-        payload := DNSPayload{}
-        payload.Record.Type = "TXT"
-        payload.Record.Name = ch.ResolvedFQDN
-        payload.Record.Value = &ch.Key
-        payload.Record.TTL = 300
+	url := "https://mijn.host/api/v2/domains/"+domainName+"/dns"
+	method := "PATCH"
 
-        jsonData, err := json.Marshal(payload)
-        if err != nil {
+	payload := DNSPayload{}
+	payload.Record.Type = "TXT"
+	payload.Record.Name = ch.ResolvedFQDN
+	payload.Record.Value = &ch.Key
+	payload.Record.TTL = 300
+
+	jsonData, err := json.Marshal(payload)
+	if err != nil {
 		panic(err)
-        }
+	}
 
-        fmt.Println(payload)
+	fmt.Println(url, payload)
 
-        client := &http.Client {
-        }
-    
-        req, err := http.NewRequest(method, url, bytes.NewBuffer(jsonData))
-        if err != nil {
+	client := &http.Client {
+}
+
+	req, err := http.NewRequest(method, url, bytes.NewBuffer(jsonData))
+	if err != nil {
 		fmt.Println(err)
 		return err
-        }
+}
 
-        req.Header.Add("Accept", "")
-        req.Header.Add("User-Agent", "my-application/1.0.0")
-        req.Header.Add("Content-Type", "application/json")
-        req.Header.Add("API-Key", applicationSecret)
-    
-        res, err := client.Do(req)
-        if err != nil {
+	req.Header.Add("Accept", "application/json")
+	req.Header.Add("User-Agent", "cert-manager-webhook-mijnhost/0.2.2")
+	req.Header.Add("Content-Type", "application/json")
+	req.Header.Add("API-Key", applicationSecret)
+
+	res, err := client.Do(req)
+	if err != nil {
 		fmt.Println(err)
 		return err
-        }
-        defer res.Body.Close()
-    
-        body, err := ioutil.ReadAll(res.Body)
-        if err != nil {
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
 		fmt.Println(err)
 		return err
-        }
-        fmt.Println(string(body))
-
-        return err
+	}
+	fmt.Println(string(body))
+	return err
 }
 
 func (c *mijnhostDNSProviderSolver) CleanUp(ch *v1alpha1.ChallengeRequest) error {
@@ -125,50 +124,49 @@ func (c *mijnhostDNSProviderSolver) CleanUp(ch *v1alpha1.ChallengeRequest) error
         
 	domainName := ch.ResolvedZone[:len(ch.ResolvedZone)-1]
 
-        url := "https://mijn.host/api/v2/domains/"+domainName+"/dns"
-        method := "DELETE"
+	url := "https://mijn.host/api/v2/domains/"+domainName+"/dns"
+	method := "DELETE"
 
-        payload := DNSPayload{}
-        payload.Record.Type = "TXT"
-        payload.Record.Name = ch.ResolvedFQDN
-        payload.Record.Value = &ch.Key
+	payload := DNSPayload{}
+	payload.Record.Type = "TXT"
+	payload.Record.Name = ch.ResolvedFQDN
+	payload.Record.Value = &ch.Key
 
-        jsonData, err := json.Marshal(payload)
-        if err != nil {
+	jsonData, err := json.Marshal(payload)
+	if err != nil {
 		panic(err)
-        }
+	}
 
-        fmt.Println(payload)
+	fmt.Println(url, payload)
 
-        client := &http.Client {
-        }
+	client := &http.Client {}
 
-        req, err := http.NewRequest(method, url, bytes.NewBuffer(jsonData))
-        if err != nil {
+	req, err := http.NewRequest(method, url, bytes.NewBuffer(jsonData))
+	if err != nil {
 		fmt.Println(err)
 		return err
-        }
+	}
 
-        req.Header.Add("Accept", "")
-        req.Header.Add("User-Agent", "my-application/1.0.0")
-        req.Header.Add("Content-Type", "application/json")
-        req.Header.Add("API-Key", applicationSecret)
+	req.Header.Add("Accept", "application/json")
+	req.Header.Add("User-Agent", "cert-manager-webhook-mijnhost/0.2.2")
+	req.Header.Add("Content-Type", "application/json")
+	req.Header.Add("API-Key", applicationSecret)
 
-        res, err := client.Do(req)
-        if err != nil {
+	res, err := client.Do(req)
+	if err != nil {
 		fmt.Println(err)
 		return err
-        }
-        defer res.Body.Close()
+	}
+	defer res.Body.Close()
 
-        body, err := ioutil.ReadAll(res.Body)
-        if err != nil {
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
 		fmt.Println(err)
 		return err
-        }
-        fmt.Println(string(body))
+	}
+	fmt.Println(string(body))
 
-        return err
+	return err
 }
 
 func (c *mijnhostDNSProviderSolver) Initialize(cfg *rest.Config, stopCh <-chan struct{}) error {
@@ -190,7 +188,6 @@ func (s *mijnhostDNSProviderSolver) secret(ref corev1.SecretKeySelector, namespa
 	if err != nil {
 		return "", err
 	}
-
 
 	bytes, ok := secret.Data[ref.Key]
 	if !ok {
